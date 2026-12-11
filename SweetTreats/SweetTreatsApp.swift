@@ -7,11 +7,12 @@
 
 import SwiftUI
 
+// Point d'entrée de l'application : la fenêtre présente l'écran de commande
 @main
 struct SweetTreatsApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            OrderView()
         }
     }
 }
