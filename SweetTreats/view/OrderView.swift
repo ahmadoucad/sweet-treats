@@ -15,9 +15,6 @@ struct OrderView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 24) {
-                // Titre de l'écran
-                Text("Sweet Treats").font(.largeTitle)
-
                 // Les trois rubriques, liées à la commande du repository
                 SweetPickerView(order: $repository.order)
                 ToppingPickerView(order: $repository.order)
@@ -29,13 +26,23 @@ struct OrderView: View {
                     Spacer()
                     Text(repository.order.price.euros).font(.title2)
                 }
+
+                // Bouton de validation : navigation vers le résumé, avec la commande liée
+                NavigationLink(destination: SummaryView(order: $repository.order)) {
+                    Text("Order")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
             }
             .padding()
         }
+        .navigationTitle("Sweet Treats")
     }
 }
 
-// Prévisualisation de l'écran de commande
+// Prévisualisation de l'écran de commande dans une pile de navigation
 #Preview {
-    OrderView()
+    NavigationStack {
+        OrderView()
+    }
 }
