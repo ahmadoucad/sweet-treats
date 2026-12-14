@@ -7,12 +7,14 @@
 
 import SwiftUI
 
-// Point d'entrée de l'application : la fenêtre présente l'écran de commande
+// Point d'entrée : l'écran de commande est placé dans une NavigationStack qui gère la navigation
 @main
 struct SweetTreatsApp: App {
     var body: some Scene {
         WindowGroup {
-            OrderView()
+            NavigationStack {
+                OrderView()
+            }
         }
     }
 }
